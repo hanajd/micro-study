@@ -1355,6 +1355,28 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
  .concept .conceptTheory,.concept .conceptLinks{margin-top:.85em}
  .concept .eq .katex{font-size:1.06em}
 }
+
+/* Keep the current article in place while consulting a chain of terms. */
+.concept .popbody h2[tabindex="-1"]{outline:none}
+#modal.concept>header{gap:8px;flex-shrink:0}
+#modal.concept>header .icon{flex:none}
+.conceptBack{display:flex;align-items:center;gap:7px;min-width:0;min-height:40px;text-align:left;color:#096759}
+.conceptBack .i{width:18px;height:18px;flex:none}
+.conceptBack b{white-space:nowrap;font-weight:650}
+.conceptBack span{border-left:1px solid var(--edge);margin-left:4px;padding-left:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted)}
+.conceptBack:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+.concept .term,.concept .relatedTerms button{color:#086454;border:0;text-decoration:underline dotted;text-underline-offset:.23em;text-decoration-thickness:1px;max-width:100%;overflow-wrap:anywhere;vertical-align:baseline}
+.concept .term{font-weight:520}
+.concept .relatedTerms{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 16px;line-height:1.55;margin-top:.75em;font-size:.9em}
+.concept .relatedTerms span{color:var(--muted);font-weight:580}
+.concept .relatedTerms button{padding:6px 0;text-align:left;line-height:inherit}
+.concept .relatedTerms+.conceptLinks{margin-top:.45em}
+.concept :is(.term,.relatedTerms button):is(:hover,:focus-visible){color:#034f45;background:#e1f2ed;text-decoration-style:solid}
+@media(max-width:420px){
+ .conceptBack{gap:5px}
+ .conceptBack span{margin-left:2px;padding-left:7px}
+ .concept .relatedTerms{column-gap:12px}
+}
 </style><!-- KaTeX
 The MIT License (MIT)
 
@@ -32904,6 +32926,148 @@ const composer=(()=>{
 })()
 
 ;
+// The pairs are indexed in the same order as the glossary. Only suggest terms
+// when the text itself has fewer than two other entries to explore.
+const conceptNeighbors=[
+ // Lotteries, expected utility, risk, investment, insurance (0–35).
+ [5,1],[2,0],[1,10],[5,1],[1,0],[0,3],[2,1],[1,8],
+ [9,7],[8,7],[11,12],[10,7],[10,15],[9,10],[16,9],[10,12],
+ [17,14],[16,21],[16,19],[16,18],[16,21],[17,22],[21,8],[24,1],
+ [25,26],[24,23],[24,84],[28,30],[27,29],[30,32],[29,31],[30,28],
+ [29,31],[8,30],[35,15],[34,10],
+ // Technologies and production costs (36–71).
+ [37,45],[36,45],[39,45],[38,40],[39,45],[42,44],[41,57],[42,59],
+ [45,41],[44,39],[47,48],[46,48],[49,46],[50,51],[51,49],[50,52],
+ [51,41],[54,50],[53,41],[57,58],[55,63],[58,44],[59,57],[58,60],
+ [59,48],[62,63],[61,64],[64,56],[63,66],[58,67],[67,64],[68,66],
+ [67,65],[70,71],[69,63],[69,67],
+ // Consumer theory, exchange and welfare (72–109).
+ [73,74],[72,76],[75,72],[74,76],[73,75],[78,79],[77,86],[80,98],
+ [79,97],[82,83],[81,84],[81,36],[83,86],[81,86],[87,76],[88,86],
+ [87,91],[90,91],[89,91],[89,90],[90,103],[79,94],[95,90],[94,101],
+ [97,99],[96,98],[97,101],[100,101],[99,78],[102,98],[101,99],[104,86],
+ [97,105],[104,106],[105,107],[108,105],[107,94],[97,104],
+ // Households, production and trade (110–127).
+ [112,111],[110,67],[110,46],[114,116],[113,115],[114,113],[113,87],[116,118],
+ [56,119],[118,121],[123,124],[120,122],[121,118],[124,120],[123,121],[126,46],
+ [125,119],[114,97]
+]
+function conceptTerms(){
+ const words=new Map(termMap)
+ // A useful search alias can be too broad in a sentence.
+ for(const phrase of ['normalize','normalizing','leisure','闲暇','profit-maximizing','只生产','单位保费'])words.delete(phrase)
+ for(const [i,phrases] of [
+  [11,['风险中性者']],[10,['risk‑averse']],[11,['risk‑neutral']],
+  [1,['expected utilities']],[5,['common branch']],[7,['mean wealth']],
+  [16,['绝对风险厌恶']],[17,['相对风险厌恶']],[29,['actuarially fair rate']],
+  [30,['full coverage','fully insures','fully insured']],[31,['partial coverage']],
+  [41,['isoquants']],[45,['substitution elasticities']],[46,['marginal products']],
+  [50,['constant returns to scale']],[57,['minimizes cost','cost minimization']],
+  [58,['conditional input demands']],[55,['minimum expenditure','最低支出']],
+  [78,['原始禀赋']],[82,['边际替代率']],[83,['kink','kinks']],
+  [84,['corners','corner solutions']],[95,['瓦尔拉斯均衡配置','competitive equilibrium allocations']],
+  [113,['production frontier']],[120,['labor-intensive','labour intensive']]
+ ])for(const text of phrases)if(!words.has(text))words.set(text,i)
+ return {words,pattern:termExpression(words)}
+}
+function cardTermTarget(from,to,m){
+ // Producer costs and consumer expenditures solve different minimization problems.
+ if(from>=72&&from<=109&&to===55&&/^(?:最低成本|最低支出|minimum cost|minimum expenditure)$/i.test(m[0]))to=72
+ if(from===79&&to===84)return null // geometric corners of the exchange box
+ if(from===to)return null
+ if(to===92&&m.input[m.index-1]==='非')return null
+ if(to===53&&(from<36||from>=72))return null // concavity of preferences
+ if(to===80&&from<36)return null // portfolio constraint, not an allocation
+ if(to===51&&from===55)return null
+ return to
+}
+function enhanceCard(i){
+ const linked=new Set()
+ for(const section of modal.querySelectorAll('.conceptTheory,.conceptExample')){
+  for(const target of makeTerms(section,i))linked.add(target)
+ }
+ const extra=conceptNeighbors[i].filter(n=>!linked.has(n)).slice(0,Math.max(0,2-linked.size))
+ if(extra.length){
+  const label=t('相关概念','Related terms')
+  modal.querySelector('.conceptLinks').insertAdjacentHTML('beforebegin',
+   '<nav class="relatedTerms" aria-label="'+label+'"><span>'+label+'</span>'+extra.map(termButton).join('')+'</nav>')
+ }
+}
+
+// One dialog, multiple reading positions. Only nested visits get history entries.
+// The first card stays over the original page, including its open solutions.
+const cardTrail=(()=>{
+ let visit=null,serial=0
+ const refs=()=>Array.from(modal.querySelectorAll('[data-card]'))
+ function show(){
+  const {frames,at}=visit
+  const frame=frames[at]
+  renderCard(frame.id,frames[at-1]?.id)
+  const focus=refs()[frame.focus]||modal.querySelector('h2')
+  focus.focus({preventScroll:true})
+  modal.scrollTop=frame.top
+ }
+ function open(id,trigger){
+  const nested=trigger&&modal.open&&modal.contains(trigger)&&modal.classList.contains('concept')
+  if(!nested||!visit){
+   visit={at:0,frames:[{id,top:0}],stamp:null,exit:null}
+   show()
+   return
+  }
+  const s=visit,frame=s.frames[s.at]
+  if(s.exit||id===frame.id)return
+  frame.top=modal.scrollTop
+  frame.focus=refs().indexOf(trigger)
+  if(!s.stamp){
+   s.stamp=Date.now()+'-'+(++serial)
+   s.base=history.state
+   s.url=location.href
+   history.replaceState({...s.base,readingCard:s.stamp,depth:0},'')
+  }
+  history.pushState({readingCard:s.stamp,depth:s.at+1},'',conceptHashes[id])
+  s.frames.splice(++s.at,Infinity,{id,top:0})
+  show()
+ }
+ function back(){
+  if(visit?.at&&!visit.exit)history.back()
+ }
+ function reset(s){
+  visit=null
+  if(s.stamp)history.replaceState(s.base,'',s.url)
+  if(conceptLinks.has(location.hash))history.replaceState(history.state,'','#'+here)
+ }
+ function leave(resume=()=>{}){
+  const s=visit
+  if(!s)return false
+  if(s.exit)return true
+  if(s.at&&history.state?.readingCard===s.stamp){
+   s.exit=resume
+   history.go(-s.at)
+   return true
+  }
+  reset(s)
+  return false
+ }
+ function restore(state){
+  const s=visit
+  if(!s?.stamp||state?.readingCard!==s.stamp||!s.frames[state.depth]){
+   visit=null
+   return false
+  }
+  if(s.exit){
+   reset(s)
+   s.exit()
+   return true
+  }
+  s.frames[s.at].top=modal.scrollTop
+  s.at=state.depth
+  show()
+  return true
+ }
+ return {open,back,leave,restore}
+})()
+
+;
 const t=(z,e)=>lang?e:z,pick=p=>p[lang]
 let saved={}
 try{saved=JSON.parse(localStorage.getItem('micro-study-v2')||localStorage.getItem('micro-study-book-v1'))||{}}catch{}
@@ -32938,6 +33102,7 @@ const groupFor=r=>groups[section(r)].find(g=>g[2].includes(r))
 const start=location.pathname.split('/').pop().startsWith('2x2')?'t1':'n1'
 for(let a in recent)if(routes[a]&&(!isRoute(recent[a])||section(recent[a])!==a))recent[a]=routes[a][0]
 const conceptLinks=new Map(lib.cards.map((c,i)=>['#concept/'+c.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),i]))
+const conceptHashes=[...conceptLinks.keys()]
 const hashRoute=()=>{
  const i=conceptLinks.get(location.hash)
  if(i!==undefined)return 'n'+lib.cards[i].p
@@ -33068,9 +33233,12 @@ function methodPage(){
 }
 const termMap=new Map()
 for(let [i,c] of lib.cards.entries())for(const k of [c.zh,c.en,...c.aliases])if(k.length>1&&!termMap.has(k.toLowerCase()))termMap.set(k.toLowerCase(),i)
-const matchWords=new RegExp(Array.from(termMap.keys()).sort((a,b)=>b.length-a.length).map(s=>(/^[a-z0-9]/.test(s)?'\\b':'')+s.replace(/[.*+?^$()|[\]\\]/g,'\\$&')+(/[a-z0-9]$/.test(s)?'\\b':'')).join('|'),'gi')
+const termExpression=words=>new RegExp(Array.from(words.keys()).sort((a,b)=>b.length-a.length).map(s=>(/^[a-z0-9]/.test(s)?'\\b':'')+s.replace(/[.*+?^$()|[\]\\]/g,'\\$&')+(/[a-z0-9]$/.test(s)?'\\b':'')).join('|'),'gi')
+const pageTerms={words:termMap,pattern:termExpression(termMap)}
+const cardTerms=conceptTerms()
 const termButton=i=>'<button data-card="'+i+'">'+esc(t(lib.cards[i].zh,lib.cards[i].en))+'</button>'
-function makeTerms(el){
+function makeTerms(el,from=null){
+ const {words,pattern}=from===null?pageTerms:cardTerms
  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
  let seen=new Set(),nodes=[]
  while(walk.nextNode()){
@@ -33080,15 +33248,24 @@ function makeTerms(el){
  }
  for(let n of nodes){
   let p=0,f=document.createDocumentFragment()
-  for(const m of n.data.matchAll(matchWords)){
-   let i=termMap.get(m[0].toLowerCase())
-   if(i==null||seen.has(i)||(/^[A-Za-z]{2,4}$/.test(m[0])&&m[0]!==m[0].toUpperCase()))continue
+  for(const m of n.data.matchAll(pattern)){
+   let i=words.get(m[0].toLowerCase())
+   if(i==null||(from===null&&seen.has(i))||(/^[A-Za-z]{2,4}$/.test(m[0])&&m[0]!==m[0].toUpperCase()))continue
+   if(from!==null){
+    i=cardTermTarget(from,i,m)
+    if(i==null)continue
+   }
    seen.add(i);let b=document.createElement('button')
    b.textContent=m[0];b.className='term';b.dataset.card=i
+   if(from!==null){
+    const name=lib.cards[i]
+    b.title=t('查看概念「'+name.zh+'」','View '+name.en)
+   }
    f.append(n.data.slice(p,m.index),b);p=m.index+m[0].length
   }
   if(p){f.append(n.data.slice(p));n.replaceWith(f)}
  }
+ return seen
 }
 function typeset(container,terms=true){
  for(let el of container.querySelectorAll('.statement .partTag')){
@@ -33162,6 +33339,7 @@ history.scrollRestoration='manual'
 function go(r,opts={}){
  if(!isRoute(r))return
  if(modal.open)modal.close()
+ if(cardTrail.leave(()=>go(r,opts)))return
  drawer(false)
  if(here!==r){
   history.replaceState(savepoint(),'')
@@ -33171,6 +33349,7 @@ function go(r,opts={}){
  render(r,opts)
 }
 window.addEventListener('popstate',e=>{
+ if(cardTrail.restore(e.state))return
  if(modal.open)modal.close()
  drawer(false);special=!!e.state?.special
  const r=hashRoute()
@@ -33204,10 +33383,11 @@ function conceptText(s){
   return '<span class="withPunc">'+eq(v,false)+tail+'</span>'
  }).join('')
 }
-function card(i){
+function card(i,trigger){cardTrail.open(i,trigger)}
+function renderCard(i,previous){
  const c=lib.cards[i],ex=c.example
  const paragraph=(pair,cls='')=>pair?'<p class="'+cls+'">'+conceptText(pick(pair))+'</p>':''
- const title='<h2>'+esc(t(c.zh,c.en))+'</h2><div class="alt" lang="'+t('en','zh-CN')+'">'+esc(t(c.en,c.zh))+'</div>'
+ const title='<h2 tabindex="-1">'+esc(t(c.zh,c.en))+'</h2><div class="alt" lang="'+t('en','zh-CN')+'">'+esc(t(c.en,c.zh))+'</div>'
  const theory='<section class="conceptTheory" aria-labelledby="conceptDef"><h3 id="conceptDef">'+
    (c.heading?esc(pick(c.heading)):t('定义','Definition'))+'</h3>'+
    paragraph(c.def)+display(c.math)+paragraph(c.tip,'conceptScope')+'</section>'
@@ -33216,6 +33396,12 @@ function card(i){
  const links='<nav class="conceptLinks" aria-label="'+t('相关知识与练习','Related topic and exercise')+'">'+entry('n'+c.p)+entry('q'+c.q)+'</nav>'
  popup(t('概念卡片','Concept'),title+theory+example+links,'concept')
  modal.setAttribute('aria-label',t(c.zh,c.en))
+ if(previous!==undefined){
+  const parent=lib.cards[previous],name=t(parent.zh,parent.en),label=t('返回上一张','Back')
+  const inner=icon('back')+'<b>'+label+'</b><span>'+esc(name)+'</span>'
+  modal.querySelector('header>b').outerHTML=button('conceptBack','cardBack',t('返回上一张，'+name,'Back to '+name),inner)
+ }
+ enhanceCard(i)
 }
 function openLinkedConcept(){
  const i=conceptLinks.get(location.hash)
@@ -33246,6 +33432,7 @@ function textSettings(){
 function handleAction(a){
  if(a==='drawer')drawer()
  else if(a==='close')modal.close()
+ else if(a==='cardBack')cardTrail.back()
  else if(a==='complete'&&reviewIDs.includes(here))toggleCore(here)
  else if(a==='complete'){
   if(completed.has(here))completed.delete(here);else completed.add(here)
@@ -33264,7 +33451,7 @@ function handleAction(a){
 modal.addEventListener('close',()=>{
  if(modal.open)return
  modal.innerHTML=''
- if(conceptLinks.has(location.hash))history.replaceState(history.state,'','#'+here)
+ cardTrail.leave()
 })
 document.addEventListener('click',e=>{
  let b=e.target.closest('button,[data-figure]')
@@ -33275,7 +33462,7 @@ document.addEventListener('click',e=>{
  else if(d.route)go(d.route)
  else if(d.note)go('n'+d.note)
  else if(d.act)handleAction(d.act)
- else if(d.card!=null)card(+d.card)
+ else if(d.card!=null)card(+d.card,b)
  else if(d.figure)popup(t('图解','Diagram'),lib.figures[d.figure],'large vector')
  else if(d.textbook){
   let q=lib.exercises[d.textbook].qs[0],i=lib.links[q].findIndex(([b,id])=>b+' '+id===d.textbook)
