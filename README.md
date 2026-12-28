@@ -1,6 +1,14 @@
 # 高级微观经济学复习手册
 
-[打开双语手册](https://hanajd.github.io/micro-study/)　·　[分析框架](https://hanajd.github.io/micro-study/#m0)　·　[组卷](https://hanajd.github.io/micro-study/#builder)
+[打开双语手册](https://hanajd.github.io/micro-study/)　·　[知识脑图](https://hanajd.github.io/micro-study/#map)　·　[分析框架](https://hanajd.github.io/micro-study/#m0)　·　[组卷](https://hanajd.github.io/micro-study/#builder)
+
+## 知识脑图
+
+在「知识自查」里点知识点右侧的分支图标，或从[四个板块的全图](https://hanajd.github.io/micro-study/#map)选一个节点。全图展示 42 个知识点的主要路径。选中后只保留直接相连的内容，支持沿线继续探索、返回上个节点或切换到关系表。
+
+- 从[替代弹性](https://hanajd.github.io/micro-study/#map/15)开始，点「切线与射线」看投入比和边际技术替代率各自对应哪条线。绿色箭头表示解题路径，橙色虚线连接容易混淆的知识点，点连线上的文字可查看理由和适用条件。
+- 从[伯努利效用](https://hanajd.github.io/micro-study/#map/c2)开始，点中心卡片查看定义与例子，点周围的风险厌恶、风险中性等概念继续探索。128 个概念都能从卡片或脑图搜索进入。
+- 点「相关练习」查看对应的分析框架和题目。做完题可直接返回原节点。可收藏单个节点，也可复制地址分享当前焦点。
 
 ## 原创模拟卷
 
