@@ -1502,21 +1502,6 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
 .kmFlowBar{gap:16px;margin:14px 0 7px;padding:0 0 9px;border-bottom:1px solid var(--kmL)}
 .kmFlowBar button{gap:5px;min-height:32px}
 .kmFlowBar button:last-child{margin-left:auto}
-.kmLocal{padding:10px 0 17px;gap:72px}
-.kmArm{position:relative;display:flex;min-width:0}
-.kmRelatedTerms{gap:36px}
-.kmCue{width:max-content;background:#fff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 7px;min-height:29px;display:block;font:560 13px/1.3 var(--ui);color:#0c6653;border-bottom:1px dotted #589181;text-align:center;max-width:100%;overflow-wrap:anywhere;z-index:2}
-.kmCue:before{content:"";position:absolute;inset:-6px 0}
-.kmCue:hover,.kmCue[aria-expanded=true]{background:#e2f2ec;border-color:#106d5a;border-radius:4px}
-.kmCue.kmC{color:var(--kmD);border-color:#b86f4c}
-.kmCue.kmC:hover,.kmCue.kmC[aria-expanded=true]{background:#f9e9dc}
-.kmCore{justify-self:center;min-width:46%;max-width:85%;padding:13px 24px;background:#124e41;color:#fff;border:1px solid #104638;box-shadow:0 2px 6px #0d3e3220}
-.kmCore>span{font:690 1.1em/1.38 var(--ui);justify-content:center;text-align:center}
-.kmCore>span .i{width:16px;flex:none;color:#e2f1dc}
-.kmCore small{display:block;color:#d3ebdd;margin-top:3px;font:450 13px var(--ui)}
-.kmCore:hover{background:#0d3c33}
-.kmCore .kmMath{margin:5px 0 0;line-height:1.32;color:#fff7df}
-.kmCore .kmMath .katex{font-size:1.02em;color:inherit}
 .kmSummary{padding:15px 0;border-block:1px solid var(--kmL);margin:6px 0}
 .kmSummary>div:first-child{justify-content:space-between;gap:12px}
 #read .kmSummary>div:first-child button{flex-shrink:0;padding:6px 0 6px 6px;gap:3px}
@@ -1527,13 +1512,7 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
 .kmTerms b{color:#536961;margin-right:3px}
 .kmTerm{border-radius:5px;border:1px solid #c0d7ce;padding:6px 9px;color:#155347}
 .kmTerm:hover{background:#e3f2e9}
-.kmReasons{padding:14px 0}
 #read .kmReasons h2{font-size:1.11em;margin-bottom:6px}
-.kmReasons details{border-bottom:1px solid var(--kmL);padding:0;margin:0}
-.kmReasons summary{display:flex;align-items:center;gap:13px;padding:13px 0;cursor:pointer;color:#1c4137}
-.kmReasons summary .i{margin-left:auto;width:15px;flex:none}
-.kmReasons details[open] summary .i{transform:rotate(180deg)}
-.kmReasons summary strong{font:550 .95em/1.45 var(--ui)}
 .kmType{font:620 13px/1.35 var(--ui);color:#13715d;min-width:calc(2.3em + 1px)}
 .kmType:lang(en){min-width:4.7em}
 .kmType.kmC{color:var(--kmD)}
@@ -1574,19 +1553,12 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
  .kmNode strong:lang(en){font-size:13px;letter-spacing:-.01em}
  .kmNode small{font-size:12px}
  .kmNode .i{position:absolute;right:4px;top:3px}
- .kmCore{padding:12px 15px;min-width:58%;max-width:92%}
- .kmCore>span{font-size:1em}
- .kmCore .kmMath{font-size:.92em}
- .kmLocal{gap:64px}
- .kmRelatedTerms{gap:32px}
- .kmCue{font-size:12px;padding:3px;min-height:26px}
  .kmFlowBar{gap:8px;margin-top:9px}
  .kmFlowBar button{font-size:13px}
  .kmList>[role=row]{grid-template-columns:minmax(0,1fr)}
  .kmList [role=cell]:first-child{flex-direction:row;align-items:center;flex-wrap:wrap;gap:7px}
  #read .kmWrap h2,.kmDialog .kmSection h2{font-size:1.08em}
  .kmSummary>div:first-child{gap:3px}
- .kmReasons summary{gap:7px}
  .kmDialog .kmSection>p{font-size:14px}
 }
 @container km (max-width:339px){
@@ -1594,7 +1566,6 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
  .kmTabs button{font-size:12px}
  .kmTabs button:lang(en){font-size:11.5px}
  .kmFlowBar button{font-size:12px}
- .kmCore .kmMath{font-size:.80em}
  .kmNode strong{font-size:13px}
  .kmNode strong:lang(en){font-size:12px}
  .kmLayer{gap:5px}
@@ -1621,6 +1592,106 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
  #read .coreItem summary .i{width:14px}
  #read .coreItem .openLesson{width:26px}
 }
+/* The graph never changes dimensions in response to a node click. */
+.kmSection{padding-bottom:23px}
+.kmTree{gap:39px;padding:26px 3px 8px}
+.kmTree .kmNode[aria-pressed=true]{background:#104f43;border-color:#104f43;color:white;box-shadow:0 0 0 3px #cfe3db}
+.kmTree .kmNode[aria-pressed=true] :is(.i,small){color:#e3f6ed}
+.kmTree .kmNode.kmPeer{background:#e6f4ec;border-color:#3d927b;color:#0b523f}
+.kmTree .kmNode.kmPeer.kmCompare{background:#fff4ea;color:#843a24;border-color:#b95832}
+.kmTree .kmNode.kmFaint:not(:hover,:focus-visible){color:#707f78;background:#fafcfb;border-color:#e1e8e3}
+.kmTree .kmFaint:not(:hover,:focus-visible) :is(small,.i){color:#788780}
+.kmTree .kmNode:hover:not([aria-pressed=true]){box-shadow:inset 0 0 0 1.5px currentColor}
+.kmRelatedTerms .kmLayer[style="--nodes:1"]{width:68%}
+.kmDock{position:relative;min-height:86px;display:grid;align-items:center;margin-top:5px}
+.kmOn .kmDock{background:#f4f8f5;border-radius:7px}
+#read .kmDock p,.kmDialog .kmDock p{margin:0;font:430 .91em/1.66 var(--ui);color:#50695f;text-wrap:pretty}
+.kmDock p:before{content:"";display:inline-block;height:2px;width:19px;margin:0 9px 4px 0;background:#4d9480}
+.kmOn .kmDock .kmPrompt{visibility:hidden}
+.kmSelection{position:absolute;inset:0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:3px 11px;gap:4px}
+.kmSelection:empty,.kmNotes:empty{display:none}
+.kmStripe,.kmStripe button,.kmChips,.kmCue,.kmRead,.kmReasonBody>div{display:flex;align-items:center;gap:5px}
+.kmStripe{gap:12px}
+.kmStripe button,.kmRead,.kmCue{font:560 13px/1.44 var(--ui);height:34px;color:#135c4c;white-space:nowrap;flex:none}
+.kmRead{height:auto;min-height:32px;flex-shrink:0}
+.kmStripe button.kmSelectedTitle{min-width:0;flex:0 1 auto;font:660 16px/1.45 var(--ui);margin-right:auto;color:#113f37}
+.kmSelectedTitle span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kmStripe button:last-child{color:#48615a}
+.kmStripe .i,.kmRead .i{width:14px;height:14px;flex:none}
+.kmStripe button[aria-expanded=true] .i{transform:rotate(180deg)}
+.kmChips{overflow-x:auto;overscroll-behavior-inline:contain;gap:7px;padding-bottom:2px;scrollbar-width:thin}
+.kmChips .kmCue{height:31px;gap:6px;padding:0 8px;background:white;color:#175848;border:1px solid #c1dbd0;border-radius:5px}
+.kmChips .kmCue b{font:500 13px/1.3 Georgia,serif;color:inherit}
+.kmChips .kmCue.kmC{color:#934529;border-color:#dda585;border-style:dashed}
+.kmChips .kmCue:hover,.kmChips .kmCue[aria-expanded=true]{background:#deefe6;border-color:#21816e}
+.kmChips .kmCue.kmC:hover,.kmChips .kmCue.kmC[aria-expanded=true]{background:#fbecdf;border-color:#b45838}
+.kmChips .kmCue:focus-visible{outline-offset:-3px}
+.kmNotes{padding:12px 4px 0}
+.kmNotes .kmReasonBody>div{gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.kmNotes .kmReasonBody .kmRead{margin-left:auto}
+.kmNotes .kmReasonBody strong{font-weight:625}
+.kmNotes .kmSummary{border-top:0;padding-top:0}
+.kmNotes .kmRelatedHead{display:flex;justify-content:flex-start}
+.kmMath{text-align:center;margin:10px 0;max-width:100%;overflow:auto;padding:3px 0 5px}
+.kmMath .katex{color:#134f41;font-size:1.04em}
+.kmPanel{font-family:var(--ui);min-width:0}
+.kmPanel .kmSummary{border-top:3px solid #124e41;padding:12px 0 15px;margin:0 0 18px}
+.kmPanel .kmSummary>div:first-child{display:block}
+.kmPanel .kmSummary h2{font:670 19px/1.46 var(--serif);color:#183e34;line-break:auto}
+.kmPanel .kmSummary p{font:420 14px/1.83 var(--ui);margin:6px 0 12px;color:#324e44}
+.kmPanel .kmTerm,.kmPanel .kmTerms b{font:550 13px/1.5 var(--ui)}
+.kmPanel .kmTerm{padding:5px 8px}
+.kmPanel .kmText{font-size:14px;gap:6px}
+.kmPanel .kmMath{background:#f4f8f5;border-radius:5px;padding:10px 4px;margin:7px 0}
+.kmPanel .kmMath .katex{font-size:1.09em}
+.kmPanel button.term{display:inline;vertical-align:baseline;line-height:inherit;white-space:normal}
+.kmPanel .withPunc{vertical-align:middle;max-width:100%;overflow:auto}
+.kmPanel .kmRelatedHead{margin:0 0 19px}
+@media(min-width:1081px),(min-width:851px) and (max-width:960px){
+ #work:has(.kind-g)>#links{position:sticky;top:calc(var(--head) + 21px);max-height:calc(100dvh - var(--head) - 39px);overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scroll-padding:5px 0;padding-right:4px}
+}
+@media(min-width:961px) and (max-width:1080px){
+ #links .kmPanel{grid-column:1/-1}
+}
+@container km (max-width:515px){
+ .kmTree{gap:36px;padding-inline:2px}
+ .kmStripe{gap:8px}
+ .kmStripe button{font-size:12px;gap:2px}
+ .kmStripe button.kmSelectedTitle{font-size:14px}
+ .kmSelection{padding:2px 8px}
+ .kmChips{gap:5px}
+ .kmChips .kmCue{font-size:12px;padding-inline:6px}
+ .kmStripe button:last-child .i{display:none}
+ .kmLegend em{margin-left:auto}
+ .kmDock{min-height:85px}
+}
+@container km (max-width:339px){
+ .kmStripe{gap:7px}
+ .kmStripe button{font-size:11.5px}
+}
+.kmTree .kmNode{transition:none}
+.kmTree .kmNode.kmFaint:not(:hover,:focus-visible){color:#64756e;background:#fcfdfc;border-color:#e6ebe8}
+.kmPanel .kmSummary h2{margin:2px 0 4px;padding:0}
+.kmDialog .kmSection{scroll-margin-top:68px}
+.kmOn .kmStripe .kmSelectedTitle:hover,.kmStripe button:hover{color:#0e785e}
+@container km (max-width:545px){
+ .kmSection:not(.kmCluster) .kmDock{min-height:118px}
+ .kmSection:not(.kmCluster) .kmChips{overflow:visible;flex-wrap:wrap;align-content:center;gap:5px 4px}
+ .kmSection:not(.kmCluster) .kmChips .kmCue{height:29px;gap:3px;padding-inline:5px}
+ .kmSection:not(.kmCluster) .kmChips .kmCue:lang(en){font-size:11.8px}
+}
+@container km (max-width:339px){
+ .kmSection:not(.kmCluster) .kmChips .kmCue{font-size:11.5px}
+ .kmSection:not(.kmCluster) .kmChips .kmCue b{font-size:11px}
+}
+
+.kmCopyLink{display:inline-block;color:#19604d;border-bottom:1px dotted #7aa799;font:540 13px/1.8 var(--ui);text-decoration:none;flex:none}
+.kmCopyLink:hover,.kmCopyLink:focus-visible{background:#e8f4ef}
+.kmShare{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0}
+.kmShare button.kmRead{padding:4px 0!important}
+.kmTree .kmNode.kmFaint small{color:#6c7d76}
+.kmSelection,.kmSection{overflow-anchor:none}
+.kmWrap .kmTree .kmNode:focus-visible{outline-offset:3px}
 </style><!-- KaTeX
 The MIT License (MIT)
 
@@ -32557,15 +32628,15 @@ const bookmarks=(()=>{
  const routeList=()=>Array.from(marked).filter(r=>isRoute(r)&&r!=='builder').reverse()
  const count=()=>routeList().length
  const pageName=r=>code(r)+' · '+textOf(title(r))
- const toggleTitle=()=>marked.has(here)?t('取消收藏本页','Remove this bookmark'):t('收藏本页','Bookmark this page')
- const toggleView=()=>icon('pin')+'<span>'+ (marked.has(here)?t('已收藏','Saved'):t('收藏','Save'))+'</span>'
- const trigger=()=>button('markPage','mark',toggleTitle(),toggleView(),pressed(marked.has(here))+' id="bookmark"')
+ const toggleTitle=()=>marked.has(kmAddress())?t('取消收藏本页','Remove this bookmark'):t('收藏本页','Bookmark this page')
+ const toggleView=()=>icon('pin')+'<span>'+ (marked.has(kmAddress())?t('已收藏','Saved'):t('收藏','Save'))+'</span>'
+ const trigger=()=>button('markPage','mark',toggleTitle(),toggleView(),pressed(marked.has(kmAddress()))+' id="bookmark"')
  const folder=(cls='')=>button('openSaves '+cls,'saved',t('打开收藏夹','Open bookmarks'),icon('folder')+'<span>'+t('收藏夹','Bookmarks')+'</span><b>'+count()+'</b>','aria-haspopup="dialog"')
  function updateControls(){
   const el=$('#bookmark')
   if(el){
    el.innerHTML=toggleView();el.title=el.ariaLabel=toggleTitle()
-   el.setAttribute('aria-pressed',marked.has(here))
+   el.setAttribute('aria-pressed',marked.has(kmAddress()))
   }
   for(const badge of $$('.openSaves b'))badge.textContent=count()
   if(cat!=='b')sidebar()
@@ -32577,7 +32648,7 @@ const bookmarks=(()=>{
   status.innerHTML='<span>'+icon(isSaved?'check':'pin')+esc(msg)+'</span>'+button('','saved',t('查看收藏夹','View bookmarks'),t('查看收藏夹','Bookmarks'))+button('','undoMark',t('撤销','Undo'),t('撤销','Undo'))
   toastTimer=setTimeout(()=>{if(!status.matches(':focus-within'))status.className=''},4700)
  }
- function change(r=here,inFolder=false,revert=false){
+ function change(r=kmAddress(),inFolder=false,revert=false){
   if(!isRoute(r)||r==='builder')return
   const before=[...marked]
   if(revert){
@@ -32621,7 +32692,7 @@ const bookmarks=(()=>{
   }).join('')
   const bar='<div class="saveFeedback" role="status" tabindex="-1" hidden></div>'
   const search='<label class="find">'+icon('search')+'<input id="pinSearch" type="search" value="'+esc(term)+'" placeholder="'+t('搜题号、年份或标题','Search by number, year or title')+'" aria-label="'+t('搜索收藏','Search bookmarks')+'"></label>'
-  const empty='<div class="emptySaves">'+icon('pin')+'<strong>'+t('还没有收藏','No bookmarks yet')+'</strong><p>'+t('点页面标题旁的「收藏」，下次可以从这里继续。','Select Save beside a page title to return to it here.')+'</p>'+button('','saveHere',t('收藏当前页','Save this page'),t('收藏当前页','Save this page')+' · '+esc(code(here)))+'</div>'
+  const empty='<div class="emptySaves">'+icon('pin')+'<strong>'+t('还没有收藏','No bookmarks yet')+'</strong><p>'+t('点页面标题旁的「收藏」，下次可以从这里继续。','Select Save beside a page title to return to it here.')+'</p>'+button('','saveHere',t('收藏当前页','Save this page'),t('收藏当前页','Save this page')+' · '+esc(code(kmAddress())))+'</div>'
   popup(t('收藏夹','Bookmarks')+' · '+list.length,bar+(list.length?search+'<div class="pinFilters">'+controls+'</div><div class="saveResults"></div>':empty)+'<div class="saveHelp">'+help+'</div>','savedDialog')
   if(list.length){results();$('#pinSearch').oninput=e=>{term=e.target.value;results()}}
  }
@@ -32629,7 +32700,7 @@ const bookmarks=(()=>{
   const a=b.dataset.act
   if(a==='mark')change()
   else if(a==='saved')show()
-  else if(a==='saveHere')change(here,true)
+  else if(a==='saveHere')change(kmAddress(),true)
   else if(a==='unpin')change(b.dataset.pin,true)
   else if(a==='undoMark'||a==='undoFolder')change(here,a==='undoFolder',true)
   else if(a==='pinFilter'){
@@ -33407,8 +33478,8 @@ function mockAction(el){
 }
 
 ;
-// One address per focus, independent of the reader language. Topic IDs are the
-// lesson numbers. Terms share stable indexes with the existing glossary.
+// The URL describes the entry point. A focus is a local selection in that
+// history entry. Read links and bookmarks can still address a specific topic.
 const kmTopics=topicNet.topics
 const kmIcon='<svg class="i kmSymbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M7 12h2c4 0 2-7 6-7h1M9 12c4 0 2 7 6 7h1"/></svg>'
 const kmNames=[['风险与保险','Risk'],['生产者理论','Firms'],['交换与福利','Exchange'],['生产均衡','Equilibrium']]
@@ -33429,7 +33500,7 @@ const isStudyMap=r=>typeof r==='string'&&(r==='map'||(/^map\/[1-9]\d?$/.test(r)&
 const mapBase=r=>isStudyMap(r)?'map':r
 const mapName=r=>t('知识脑图','Knowledge map')+(kmID(r)?' · '+kmName(kmID(r)):'')
 const mapCode=(r,short)=>short?(kmID(r)?kmName(kmID(r)):t('图','Map')):t('脑图','Map')
-const mapSidebarActive=r=>r===mapBase(here)||(kind==='g'&&r==='n'+kmTopic(kmID(here)))
+const mapSidebarActive=r=>r===mapBase(here)||(kind==='g'&&r==='n'+kmTopic(kmPick()))
 const mapSidebarTarget=r=>kind==='g'&&reviewIDs.includes(r)?'map/'+r.slice(1):r
 function mapLaunch(n){
  const r=n?'map/'+n:'map'
@@ -33442,8 +33513,14 @@ function mapCardJump(i){
  return '<button class="kmCardJump" data-km-go="map/c'+i+'">'+kmIcon+t('在脑图中聚焦这个概念','Focus on this concept in the map')+icon('right')+'</button>'
 }
 const kmState=()=>history.state||{}
-const mapHistory=()=>({mapFrom:kmState().mapFrom,netTable:kmState().netTable})
-const mapNext=r=>({mapFrom:isStudyMap(here)?here:undefined,netTable:isStudyMap(r)&&isStudyMap(here)?!!kmState().netTable:false})
+const kmRoute=id=>id?'map/'+id:'map'
+const kmStored=()=>kmState().kmAt===here?kmState():{}
+const kmPick=()=>isStudyMap(here)?(kmStored().kmPick??kmID(here)):''
+const kmSeed=()=>kmStored().kmSeed??(kmIsTerm(kmID(here))?kmID(here):'')
+const kmAddress=()=>isStudyMap(here)?kmRoute(kmPick()):here
+const mapHistory=()=>({mapFrom:kmState().mapFrom,netTable:kmState().netTable,...(isStudyMap(here)?{kmAt:here,kmPick:kmPick(),kmSeed:kmSeed(),kmTrail:kmStored().kmTrail||[],kmInfo:kmStored().kmInfo}: {})})
+const mapNext=r=>({mapFrom:isStudyMap(here)?kmAddress():undefined,netTable:isStudyMap(r)&&isStudyMap(here)?!!kmState().netTable:false})
+const kmRows=n=>kmEdges(n).sort((a,b)=>kmOrder(a,n)-kmOrder(b,n))
 function mapReturnLink(){
  let from=kmState().mapFrom
  if(kind==='g'||!isStudyMap(from))return ''
@@ -33453,12 +33530,12 @@ function mapFooter(){
  return '<div class="kmBottom">'+to('n1',icon('list')+t('知识自查','Checklist'))+to('m0',icon('path')+t('分析框架','Methods'))+ib('top',t('回到页首','Back to top'),'up')+'</div>'
 }
 const kmLink=(id,label,cls)=>to('map/'+id,label,cls)
-function kmNode(id,edge=null){
+function kmNode(id){
  const term=kmIsTerm(id),n=+id
  const name=kmName(id),full=term?name:title('n'+n)
  const learned=!term&&completed.has('n'+n)
  const num=term?'':('<small>'+pad(n)+'</small>')
- return '<button class="kmNode'+(term?' kmWord':'')+(edge?.contrast?' kmCompare':'')+'" data-node="'+id+'" data-route="map/'+id+'" aria-label="'+esc(t('聚焦','Focus on ')+full)+'" title="'+esc(full)+'">'+num+'<strong>'+esc(name)+'</strong>'+(learned?icon('check'):'')+'</button>'
+ return '<button class="kmNode'+(term?' kmWord':'')+'" data-node="'+id+'" aria-pressed="false" aria-label="'+esc(full)+'" title="'+esc(full)+'">'+num+'<strong>'+esc(name)+'</strong>'+(learned?icon('check'):'')+'</button>'
 }
 const kmLayer=(cells,cl='')=>'<div class="kmLayer '+cl+'" style="--nodes:'+cells.length+'">'+cells.join('')+'</div>'
 const kmSVG='<svg class="kmWires" aria-hidden="true"></svg>'
@@ -33467,18 +33544,21 @@ function kmOverview(i){
  return '<div class="kmBoard kmTree" data-map-group="'+i+'" role="group" aria-label="'+pick(kmNames[i])+'">'+kmSVG+
    grid.map(level=>kmLayer(level.map(n=>kmNode(String(n))))).join('')+'</div>'
 }
-function kmKey(focus=false,concept=false){
- if(concept)return '<p class="kmExplain">'+t('线条连接相关概念。点词条继续聚焦，点中心查看定义与例子。','Lines connect related terms. Select a term to refocus, or the center for its definition and example.')+'</p>'
- return '<div class="kmLegend"><span><i></i>'+t('解题路径','Study path')+'</span><span><i></i>'+t('概念辨析','Distinction')+'</span><em>'+
-   (focus?t('点连线上的词看理由','Select a line label to see why'):t('点节点，只看直接联系','Select a topic to isolate its links'))+'</em></div>'
+function kmKey(concept=false){
+ const hint=t('点一下聚焦，再点取消','Tap to focus, tap again to clear')
+ return '<div class="kmLegend">'+(concept?'<span>'+t('相关概念','Related terms')+'</span>':'<span><i></i>'+t('解题路径','Study path')+'</span><span><i></i>'+t('概念辨析','Distinction')+'</span>')+'<em>'+hint+'</em></div>'
 }
 function kmChapters(){
  return '<div class="kmTabs" role="group" aria-label="'+t('定位板块','Jump to section')+'">'+kmNames.map((x,i)=>'<button data-km-part="'+i+'">'+pick(x)+'</button>').join('')+'</div>'
 }
+function kmDock(prompt){
+ return '<div class="kmDock"><p class="kmPrompt">'+prompt+'</p><div class="kmSelection"></div></div><div class="kmNotes"></div>'
+}
 function kmAll(table){
  return kmChapters()+(table?'':kmKey())+atlasModules.map(([lo,hi,z,e],i)=>{
-  const content=table?kmTable(topicNet.edges.filter(x=>kmGroup(x.a)===i)):kmOverview(i)
-  return '<section class="kmSection" data-km-section="'+i+'"><h2><small>'+pad(i+1)+'</small>'+t(z,e)+'</h2><p>'+pick(kmQuestions[i])+'</p>'+content+'</section>'
+  const prompt=pick(kmQuestions[i])
+  const content=table?'<p>'+prompt+'</p>'+kmTable(topicNet.edges.filter(x=>kmGroup(x.a)===i)):kmOverview(i)+kmDock(prompt)
+  return '<section class="kmSection" data-km-section="'+i+'"><h2><small>'+pad(i+1)+'</small>'+t(z,e)+'</h2>'+content+'</section>'
  }).join('')
 }
 function kmAllSide(){
@@ -33516,36 +33596,10 @@ function kmTable(edges,n){
   return '<div role="row"><div role="cell">'+names+'</div><div role="cell">'+conceptText(pick(d.why))+'</div></div>'
  }).join('')+'</div>'
 }
-function kmReasons(n,edges){
- return '<section class="kmReasons"><h2>'+t('这些知识点怎样联系？','How are these topics connected?')+'</h2>'+edges.map(d=>{
-  const k=kmOther(d,n)
-  return '<details id="km-why-'+k+'"><summary>'+kmLine(d,n)+'<strong>'+esc(title('n'+k))+'</strong>'+icon('down')+'</summary><div class="kmReasonBody"><p>'+conceptText(pick(d.why))+'</p>'+kmLink(k,kmIcon+t('聚焦','Focus on ')+esc(kmShort(k)),'kmText')+to('n'+k,t('阅读本节','Read topic')+icon('right'),'kmText')+'<button data-km-locate="'+k+'" class="kmText">'+icon('up')+t('回到连线','Back to link')+'</button></div></details>'
- }).join('')+'</section>'
-}
-function kmCore(id){
- const term=kmIsTerm(id),n=kmTopic(id)
- const label=term?kmName(id):kmShort(n)
- const attr=term?'data-card="'+id.slice(1)+'"':'data-route="n'+n+'"'
- return '<button class="kmCore" '+attr+' data-node="'+id+'" aria-label="'+esc(t(term?'查看概念卡片':'阅读知识点',term?'Open card · ':'Read topic · ')+label)+'">'+
-  '<span>'+esc(label)+icon('right')+'</span>'+(term?'<small>'+t('定义与例子','Definition and example')+'</small>':'<div class="kmMath">'+eq(kmTopics[n].formula,false)+'</div>')+'</button>'
-}
-function kmLocal(id,links){
- const term=kmIsTerm(id),n=kmTopic(id)
- const up=[],down=[]
- for(const l of links){
-  if(!term&&!l.contrast)(l.b===n?up:down).push(l)
- }
- for(const l of links)if(term||l.contrast)(up.length<down.length?up:down).push(l)
- const top=Math.min(3,Math.max(1,Math.floor(links.length/2)))
- while(up.length<Math.max(links.length-3,1))up.push(down.pop())
- while(down.length<Math.max(links.length-3,1))down.unshift(up.pop())
- if(term&&up.length>top)down.unshift(up.pop())
- const layer=(ls,cl)=>kmLayer(ls.map(d=>{
-  const target=term?d.id:String(kmOther(d,n))
-  const cue=term?'':'<button data-km-edge="'+target+'" class="kmCue'+(d.contrast?' kmC':'')+'" aria-controls="km-why-'+target+'" aria-expanded="false" aria-label="'+esc(pick(d.cue)+' · '+kmShort(+target))+'">'+esc(pick(d.cue))+'</button>'
-  return '<div class="kmArm" data-peer="'+target+'" data-dir="'+(term?'term':d.contrast?'contrast':d.a===n?'out':'in')+'">'+kmNode(target,d)+cue+'</div>'
- }),cl)
- return '<div class="kmBoard kmLocal'+(term?' kmRelatedTerms':'')+'" data-core="'+id+'" role="group" aria-label="'+esc(kmName(id))+'">'+kmSVG+layer(up,'kmUp')+kmCore(id)+layer(down,'kmDown')+'</div>'
+function kmCluster(seed){
+ const peers=kmPeers(+seed.slice(1)),cut=Math.floor(peers.length/2)
+ const layer=ls=>kmLayer(ls.map(d=>kmNode(d.id)))
+ return '<section class="kmSection kmCluster">'+kmKey(true)+'<div class="kmBoard kmTree kmRelatedTerms" data-seed="'+seed+'" role="group" aria-label="'+esc(kmName(seed))+'">'+kmSVG+layer(peers.slice(0,cut))+kmLayer([kmNode(seed)])+layer(peers.slice(cut))+'</div>'+kmDock(t('点概念可查看与它相关的词条。','Select a term to see how it relates to the others.'))+'</section>'
 }
 function kmPeers(i){
  const more={2:[11],10:[2,8],11:[2],13:[14],28:[31],45:[36,37,38],57:[59],58:[55],94:[97,101],97:[94,101],101:[94,97],109:[94],118:[119],119:[118],121:[122]}
@@ -33556,31 +33610,60 @@ function kmTerms(i){
  const related=kmPeers(i)
  return '<div class="kmList" role="table" aria-label="'+t('相关概念','Related terms')+'">'+related.map(({id,c})=>'<div role="row"><div role="cell">'+kmLink(id,esc(kmName(id)),'kmText')+'</div><div role="cell">'+conceptText(pick(c.def))+'</div></div>').join('')+'</div>'
 }
-function kmFocus(id,table){
- const n=kmTopic(id),isTerm=kmIsTerm(id),i=+id.slice(1),card=isTerm?lib.cards[i]:null
- const edges=isTerm?kmPeers(i):kmEdges(n).sort((a,b)=>kmOrder(a,n)-kmOrder(b,n))
- const back=isStudyMap(kmState().mapFrom)&&kmState().mapFrom!=='map'?'<button data-km-back>'+icon('back')+t('上个节点','Previous')+'</button>':''
- const tool='<div class="kmFlowBar"><button data-km-reset>'+icon('back')+t('查看全图','Show all')+'</button>'+back+'<button data-km-practice>'+t('相关练习','Practice')+icon('down')+'</button></div>'
+function kmExplanation(id){
+ const n=kmTopic(id),i=+id.slice(1),card=kmIsTerm(id)?lib.cards[i]:null
  const heading=card?kmName(id):title('n'+n)
- const open=card?'<button data-card="'+i+'">'+t('查看卡片','Open card')+icon('right')+'</button>':to('n'+n,t('阅读本节','Read topic')+icon('right'),'kmRead')
- const description=card?conceptText(pick(card.def)):pick(lib.lessons[n].intro)
  const terms=card?kmLink(n,kmIcon+esc(title('n'+n)),'kmText'):kmTopicTerms(n)
- const summary='<section class="kmSummary"><div><h2>'+esc(heading)+'</h2>'+open+'</div><p>'+description+'</p>'+terms+'</section>'
- side.innerHTML=kmRelated(n,card)
- return tool+(table?summary+(card?kmTerms(i):kmTable(edges,n)):kmKey(true,isTerm)+kmLocal(id,edges)+summary+(card?'':kmReasons(n,edges)))
+ const formula=card?card.math:kmTopics[n].formula
+ return '<section class="kmSummary"><div><h2>'+esc(heading)+'</h2></div><div class="kmShare">'+kmOpen(id)+(location.protocol==='https:'?'<button class="kmCopyLink" data-km-copy="'+id+'">'+t('复制节点链接','Copy link')+'</button>':'')+'</div>'+(formula?'<div class="kmMath">'+eq(formula,false)+'</div>':'')+'<p>'+(card?conceptText(pick(card.def)):pick(lib.lessons[n].intro))+'</p>'+terms+'</section>'
+}
+function kmOpen(id){
+ return kmIsTerm(id)?'<button class="kmRead" data-card="'+id.slice(1)+'">'+t('查看卡片','Open card')+icon('right')+'</button>':to('n'+id,t('阅读本节','Read topic')+icon('right'),'kmRead')
+}
+function kmControls(id){
+ const term=kmIsTerm(id),n=kmTopic(id)
+ const rows=term?kmPeers(+id.slice(1)):kmRows(n)
+ const chips=rows.map(d=>{
+  const k=term?d.id:String(kmOther(d,n))
+  const name=term?kmName(k):pick(d.cue)
+  return '<button data-km-edge="'+k+'" class="kmCue'+(d.contrast?' kmC':'')+'" aria-expanded="false" title="'+esc(kmName(k))+'" aria-label="'+esc(term?name:kmName(k)+' · '+name)+'">'+(term?'':'<b>'+pad(+k)+'</b>')+esc(name)+'</button>'
+ }).join('')
+ return '<div class="kmStripe"><button data-km-info="topic" aria-expanded="false" class="kmSelectedTitle"><span>'+esc(kmName(id))+'</span>'+icon('down')+'</button><button data-km-info="practice" aria-expanded="false">'+t('相关练习','Practice')+icon('down')+'</button><button data-km-reset>'+icon('close')+t('取消聚焦','Clear')+'</button></div><div class="kmChips">'+chips+'</div>'
+}
+function kmInspectHTML(id,info){
+ if(info==='topic')return kmExplanation(id)
+ if(info==='practice')return kmRelated(kmTopic(id),kmIsTerm(id)?lib.cards[+id.slice(1)]:null).replace('id="km-practice"','')
+ if(!info)return ''
+ const term=kmIsTerm(id),n=kmTopic(id)
+ const d=term?kmPeers(+id.slice(1)).find(d=>d.id===info):kmEdges(n).find(d=>String(kmOther(d,n))===info)
+ if(!d)return ''
+ return '<div class="kmReasonBody"><div>'+(term?'':kmLine(d,n))+'<strong>'+esc(kmName(info))+'</strong>'+kmOpen(info)+'</div><p>'+conceptText(pick(term?d.c.def:d.why))+'</p>'+kmLink(info,kmIcon+t('聚焦','Focus on ')+esc(kmName(info)),'kmText')+'</div>'
+}
+function kmSide(id){
+ if(!id)return kmAllSide()
+ const n=kmTopic(id)
+ const back=kmStored().kmTrail?.length?'<button class="kmText" data-km-previous>'+icon('back')+t('上个节点','Previous node')+'</button>':''
+ return '<div class="kmPanel">'+back+kmExplanation(id)+kmRelated(n,kmIsTerm(id)?lib.cards[+id.slice(1)]:null)+'</div>'
 }
 function kmTopicTerms(n){
  const cs=groupsOfCards[n].length?groupsOfCards[n]:({28:[83,97,101],32:[83,101,99],34:[85,82],30:[107,108]})[n]||[]
  if(!cs.length)return ''
  return '<div class="kmTerms"><b>'+t('聚焦概念','Explore terms')+'</b>'+cs.map(i=>kmLink('c'+i,esc(kmTerm(i)),'kmTerm')).join('')+'</div>'
 }
+function kmCanvas(){
+ const id=kmPick(),seed=kmSeed()
+ if(kmState().netTable){
+  if(!id)return kmAll(true)
+  return '<div class="kmFlowBar"><button data-km-reset>'+icon('close')+t('取消聚焦','Clear focus')+'</button></div>'+kmExplanation(id)+(kmIsTerm(id)?kmTerms(+id.slice(1)):kmTable(kmRows(+id),+id))
+ }
+ return (seed?kmCluster(seed):'')+kmAll(false)
+}
 function studyMapPage(){
  num=0
- const id=kmID(here),table=!!kmState().netTable
- if(!id)side.innerHTML=kmAllSide()
+ const table=!!kmState().netTable
+ side.innerHTML=kmSide(kmPick())
  const tabs=[t('脑图','Map'),t('关系表','Table')].map((v,i)=>'<button data-km-mode="'+i+'" '+pressed(table===!!i)+'>'+v+'</button>').join('')
- return '<div class="kmWrap"><div class="kmTop"><h1 tabindex="-1">'+t('知识脑图','Knowledge map')+'</h1><button class="kmSearch" data-km-search aria-label="'+t('找节点','Find a node')+'">'+icon('search')+'<span>'+t('找节点','Find')+'</span></button><div class="kmSwitch" role="group" aria-label="'+t('切换视图','View')+'">'+tabs+'</div></div>'+
- (id?kmFocus(id,table):kmAll(table))+'</div>'
+ return '<div class="kmWrap"><div class="kmTop"><h1 tabindex="-1">'+t('知识脑图','Knowledge map')+'</h1><button class="kmSearch" data-km-search aria-label="'+t('找节点','Find a node')+'">'+icon('search')+'<span>'+t('找节点','Find')+'</span></button><div class="kmSwitch" role="group" aria-label="'+t('切换视图','View')+'">'+tabs+'</div></div><div class="kmCanvas">'+kmCanvas()+'</div><span class="sr kmStatus" role="status"></span></div>'
 }
 // Measure after line wrapping. The same paths work with English, large type and
 // the narrow article left when both sidebars are visible.
@@ -33592,54 +33675,62 @@ function mapUnmount(){
 function kmDraw(root){
  const frame=root.getBoundingClientRect()
  if(!frame.width)return
- const positions={}
- for(const el of root.querySelectorAll('[data-node]')){
-  const b=el.getBoundingClientRect()
-  positions[el.dataset.node]={x:b.left+b.width/2-frame.left,w:b.width,y:b.top-frame.top,b:b.bottom-frame.top}
+ const positions={},levels=[]
+ for(const layer of root.querySelectorAll('.kmLayer')){
+  const row=[]
+  for(const el of layer.querySelectorAll('[data-node]')){
+   const b=el.getBoundingClientRect()
+   const p={x:b.left+b.width/2-frame.left,w:b.width,y:b.top-frame.top,b:b.bottom-frame.top,level:levels.length}
+   positions[el.dataset.node]=p
+   row.push(p)
+  }
+  levels.push(row)
  }
- const target=root.querySelector('.kmWires')
- const parts=[]
- function wire(from,to,form,middle){
+ const target=root.querySelector('.kmWires'),parts=[]
+ // Adjacent rows have a clear channel. For a longer link use the aisle
+ // between the intervening nodes, or bend above the row for siblings.
+ function wire(from,to,form,active=false){
   const a=positions[from],b=positions[to]
   if(!a||!b)return
-  const dir=a.y<b.y?1:-1
-  const x=a.x,y=(dir>0?a.b:a.y)+dir*1.5,endx=b.x,endy=(dir>0?b.y:b.b)-dir*2
-  const c=(endy-y)*.54,compare=form==='contrast',direct=form==='arrow'
-  const col=compare?'#aa5033':direct?'#358274':'#72998e'
-  const center=(y+endy)/2
-  const path=middle==null?'M'+x+' '+y+' C'+x+' '+(y+c)+' '+endx+' '+(endy-c)+' '+endx+' '+endy:
-   'M'+x+' '+y+' C'+x+' '+(y+c*.55)+' '+middle+' '+(center-c*.7)+' '+middle+' '+center+' S'+endx+' '+(endy-c*.55)+' '+endx+' '+endy
-  parts.push('<path d="'+path+'" stroke="'+col+'" fill="none" stroke-width="1.5"'+(compare?' stroke-dasharray="4 4"':'')+'/>')
-  if(direct)parts.push('<path d="M'+(endx-3.4)+' '+(endy-dir*5.2)+' L'+endx+' '+endy+' L'+(endx+3.4)+' '+(endy-dir*5.2)+'" fill="none" stroke="'+col+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>')
- }
- const core=root.dataset.core
- if(core){
-  for(const arm of root.querySelectorAll('[data-peer]')){
-   const {peer,dir}=arm.dataset
-   const from=dir==='out'?core:peer,to=dir==='out'?peer:core
-   const a=positions[peer],b=positions[core],pos=b.x
-   b.x+=Math.max(-.39*b.w,Math.min(.39*b.w,.36*(a.x-pos)))
-   let middle
-   const cue=arm.querySelector('.kmCue')
-   if(cue){
-    const box=arm.getBoundingClientRect()
-    // Leave each label in its own column even at the largest type setting.
-    const x=(a.x+b.x)/2+frame.left-box.left
-    const limit=cue.offsetWidth/2+1
-    const left=Math.max(limit,Math.min(box.width-limit,x))
-    middle=left+box.left-frame.left
-    cue.style.left=left+'px'
-    cue.style.top=((a.y<b.y?(a.b+b.y):(b.b+a.y))/2+frame.top-box.top)+'px'
-   }
-   wire(from,to,dir==='contrast'||dir==='term'?dir:'arrow',middle)
-   b.x=pos
+  const compare=form==='contrast',direct=form==='arrow'
+  const col=compare?'#b85530':direct?'#21816e':'#679b8c'
+  const dir=a.level<b.level?1:-1,step=Math.abs(b.level-a.level)
+  const offset=active?Math.min(.19*Math.min(a.w,b.w),Math.abs(a.x-b.x)*.14)*Math.sign(b.x-a.x):0
+  const outer=step>1&&levels[a.level+dir].length===1?(a.x+b.x<frame.width?-1:1):0
+  const x=a.x+(outer?outer*.27*a.w:offset),endx=b.x+(outer?outer*.27*b.w:-offset)
+  const y=(dir>0?a.b:a.y)+dir*1.6,endy=(dir>0?b.y:b.b)-dir*2
+  const c=(endy-y)*.51
+  let path
+  if(!step){
+   const top=Math.min(y,endy)-18
+   path='M'+x+' '+y+' C'+x+' '+top+' '+x+' '+top+' '+(x+endx)/2+' '+top+' S'+endx+' '+top+' '+endx+' '+endy
+  }else if(step===1){
+   path='M'+x+' '+y+' C'+x+' '+(y+c)+' '+endx+' '+(endy-c)+' '+endx+' '+endy
+  }else{
+   const lane=levels[a.level+dir]
+   const gaps=lane.slice(1).map((p,i)=>(lane[i].x+lane[i].w/2+p.x-p.w/2)/2)
+   const mid=(x+endx)/2
+   const gx=gaps.sort((p,q)=>Math.abs(p-mid)-Math.abs(q-mid))[0]??(outer<0?4:frame.width-4)
+   const z1=(dir>0?lane[0].y:lane[0].b)-dir*4,z2=(dir>0?lane[0].b:lane[0].y)+dir*4
+   path='M'+x+' '+y+' C'+x+' '+(y+dir*19)+' '+gx+' '+(z1-dir*19)+' '+gx+' '+z1+' V'+z2+' C'+gx+' '+(z2+dir*19)+' '+endx+' '+(endy-dir*19)+' '+endx+' '+endy
   }
- }else for(const [a,b] of topicNet.groups[+root.dataset.mapGroup][1]){
-   const edge=topicNet.edges.find(e=>e.a===a&&e.b===b)
-   wire(a,b,edge.contrast?'contrast':'arrow')
+  const weight=active?2.24:1.48
+  const stroke=' stroke="'+col+'" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+weight+'"'
+  parts.push('<path data-wire="'+from+'-'+to+'" d="'+path+'"'+stroke+(compare?' stroke-dasharray="4 5"':'')+'/>')
+  const tip=endy-(step?dir:1)*(active?6:5)
+  if(direct)parts.push('<path d="M'+(endx-3.6)+' '+tip+' L'+endx+' '+endy+' L'+(endx+3.6)+' '+tip+'"'+stroke+'/>')
+ }
+ const id=root.dataset.pick,seed=root.dataset.seed
+ if(seed){
+  const src=id||seed
+  for(const j of Object.keys(positions))if(j!==src&&(!id||root.querySelector('[data-node="'+j+'"]').classList.contains('kmPeer')))wire(src,j,'term',!!id)
+ }else{
+  const pairs=id?kmEdges(+id):topicNet.groups[+root.dataset.mapGroup][1].map(([a,b])=>topicNet.edges.find(e=>e.a===a&&e.b===b))
+  for(const edge of pairs)wire(edge.a,edge.b,edge.contrast?'contrast':'arrow',!!id)
  }
  target.innerHTML=parts.join('')
 }
+
 function kmWatch(root){
  const boards=Array.from(root.querySelectorAll('.kmBoard'))
  if(!boards.length)return null
@@ -33650,32 +33741,119 @@ function kmWatch(root){
  for(const el of root.querySelectorAll('.kmBoard,.kmNode,.kmCore,.kmCue'))obs.observe(el)
  return obs
 }
-function mapMount(){
- kmObserver=kmWatch(read)
- for(const pane of read.querySelectorAll('.kmReasons details')){
-  const cue=read.querySelector('[data-km-edge="'+pane.id.slice(7)+'"]')
-  if(cue){
-   const sync=()=>cue.setAttribute('aria-expanded',String(pane.open))
-   pane.addEventListener('toggle',sync);sync()
+// Only the active section's annotation changes. All trees, node buttons and
+// their keyboard focus stay in the document, including in the enlarged view.
+function kmAnnotate(section,id,info){
+ for(const el of section.querySelectorAll('[data-km-info],[data-km-edge]')){
+  el.setAttribute('aria-expanded',String((el.dataset.kmInfo||el.dataset.kmEdge)===info))
+ }
+ const notes=section.querySelector('.kmNotes')
+ notes.innerHTML=id?kmInspectHTML(id,info):''
+ if(notes.childElementCount)typeset(notes)
+}
+function kmRefresh(root,initial=false){
+ const id=kmPick(),term=kmIsTerm(id)
+ const peers=new Map()
+ if(id){
+  if(term){
+   for(const d of kmPeers(+id.slice(1)))peers.set(d.id,false)
+   if(kmSeed()&&kmSeed()!==id)peers.set(kmSeed(),false)
+  }else for(const d of kmEdges(+id))peers.set(String(kmOther(d,+id)),d.contrast)
+ }
+ for(const board of root.querySelectorAll('.kmBoard')){
+  const section=board.closest('.kmSection')
+  const active=!!id&&!!board.querySelector('[data-node="'+id+'"]')
+  const old=board.dataset.pick
+  board.dataset.pick=active?id:''
+  section.classList.toggle('kmOn',active)
+  for(const el of board.querySelectorAll('[data-node]')){
+   const k=el.dataset.node,peer=peers.has(k)
+   el.setAttribute('aria-pressed',String(k===id))
+   el.classList.toggle('kmPeer',peer)
+   el.classList.toggle('kmCompare',!!peers.get(k))
+   el.classList.toggle('kmFaint',active&&!peer&&id!==k)
+  }
+  if(active||old){
+   section.querySelector('.kmSelection').innerHTML=active?kmControls(id):''
+   section.querySelector('.kmPrompt').setAttribute('aria-hidden',String(active))
+   kmAnnotate(section,active?id:'',active?kmStored().kmInfo:'')
+   if(!initial)kmDraw(board)
   }
  }
 }
-function kmInspect(peer){
- if(modal.open)modal.close()
- if(kmState().netTable)kmSetTable(false)
- const item=document.getElementById('km-why-'+peer)
- if(!item)return
- item.open=true
- const summary=item.querySelector('summary')
- summary.focus({preventScroll:true})
- item.scrollIntoView({block:'nearest'})
+function mapMount(){
+ kmRefresh(read,true)
+ kmObserver=kmWatch(read)
+ const panel=side.querySelector('.kmPanel')
+ if(panel)typeset(panel)
+ document.title=mapName(kmAddress())+' · '+$('#name').textContent
+}
+function kmPosition(opts){
+ if(kind!=='g'||kmState().netTable||!kmPick()||opts.top!=null)return
+ kmLocate(kmPick())
+}
+function kmLocate(id){
+ const node=read.querySelector('.kmBoard [data-node="'+id+'"]')
+ if(!node)return
+ const area=node.closest('.kmSection')
+ if(area.classList.contains("kmCluster")){window.scrollTo(0,0);return}
+ const head=$('#head').getBoundingClientRect().bottom
+ if(area.getBoundingClientRect().height>innerHeight-head-30)node.scrollIntoView({block:'center'})
+ else area.scrollIntoView({block:'start'})
+}
+function kmSetInfo(name,el){
+ const id=kmPick()
+ if(!id)return
+ const info=kmStored().kmInfo===name?'':name
+ history.replaceState({...kmState(),kmAt:here,kmInfo:info},'')
+ for(const section of document.querySelectorAll('.kmSection.kmOn'))kmAnnotate(section,id,info)
+ if(info){
+  const notes=el.closest('.kmSection').querySelector('.kmNotes')
+  const view=notes.closest('dialog')?.getBoundingClientRect().bottom||innerHeight
+  if(notes.getBoundingClientRect().top>view-86)notes.firstElementChild?.scrollIntoView({block:'nearest'})
+ }
+}
+function kmNewCanvas(){
+ mapUnmount()
+ const wrap=read.querySelector('.kmCanvas')
+ wrap.innerHTML=kmCanvas()
+ typeset(wrap)
+ mapMount()
 }
 function kmSetTable(value){
  if(!!kmState().netTable===value)return
- history.replaceState({...kmState(),netTable:value,opened:[],top:0},'')
- render(here)
- read.querySelector('[data-km-mode="'+Number(value)+'"]')?.focus({preventScroll:true})
+ history.replaceState({...kmState(),netTable:value,opened:[],kmInfo:''},'')
+ for(const btn of read.querySelectorAll('[data-km-mode]'))btn.setAttribute('aria-pressed',String(!!+btn.dataset.kmMode===value))
+ kmNewCanvas()
 }
+function kmChoose(id,{locate=false,previous=false}={}){
+ const old=kmPick(),seed=kmSeed(),tray=kmStored().kmTrail||[]
+ const newSeed=kmIsTerm(id)&&!read.querySelector('.kmCluster [data-node="'+id+'"]')?id:seed
+ const trail=!id?[]:previous?tray.slice(0,-1):old&&old!==id?[...tray,old].slice(-24):tray
+ // Storing selection state does not create a route, change a hash or add
+ // to Back. Only explicit navigation to a lesson or exercise goes via go().
+ history.replaceState({...kmState(),kmAt:here,kmPick:id,kmSeed:newSeed,kmTrail:trail,kmInfo:''},'')
+ side.innerHTML=kmSide(id)
+ side.scrollTop=0
+ if(kmState().netTable||newSeed!==seed)kmNewCanvas()
+ else{
+  kmRefresh(read)
+  if(side.querySelector('.kmPanel'))typeset(side.querySelector('.kmPanel'))
+ }
+ if(modal.open&&modal.classList.contains('kmDialog'))kmRefresh(modal)
+ for(const row of catalog.querySelectorAll('.row')){
+  const r=row.dataset.route
+  if(r==='map'||r==='map/'+kmTopic(id))row.setAttribute('aria-current','page')
+  else row.removeAttribute('aria-current')
+ }
+ const mark=$('#bookmark')
+ if(mark)mark.outerHTML=bookmarks.trigger()
+ const label=id?kmName(id):t('全图','Full map')
+ read.querySelector('.kmStatus').textContent=label
+ document.title=mapName(kmAddress())+' · '+$('#name').textContent
+ if(locate&&id&&!kmState().netTable)kmLocate(id)
+}
+
 function kmFind(){
  popup(t('查找脑图节点','Find a node'),'<label class="find">'+icon('search')+'<input type="search" id="kmQuery" autocomplete="off" placeholder="'+t('输入知识点、概念或缩写','Topic, term or acronym')+'" aria-label="'+t('搜索节点','Search nodes')+'"></label><div id="kmHits"></div>','kmFind')
  const field=$('#kmQuery'),results=$('#kmHits')
@@ -33695,15 +33873,50 @@ function kmFind(){
  fill();field.focus()
 }
 function mapZoom(){
- const id=kmID(here),isTerm=kmIsTerm(id)
- const graph=id?kmLocal(id,isTerm?kmPeers(+id.slice(1)):kmEdges(+id).sort((a,b)=>kmOrder(a,+id)-kmOrder(b,+id))):kmAll(false)
- popup(mapName(here),'<div class="kmWrap">'+(id?kmKey(true,isTerm):'')+graph+'</div>','large kmDialog')
+ const seed=kmSeed()
+ popup(t('知识脑图','Knowledge map'),'<div class="kmWrap">'+(seed?kmCluster(seed):'')+kmAll(false)+'</div>','large kmDialog')
+ kmRefresh(modal,true)
  kmZoomObserver=kmWatch(modal)
+ const node=modal.querySelector('[data-node][aria-pressed=true]')
+ if(node)node.closest('.kmSection').scrollIntoView({block:'start'})
  modal.addEventListener('close',()=>{kmZoomObserver?.disconnect();kmZoomObserver=null},{once:true})
 }
+function kmNavigate(route){
+ if(kind!=='g'){go(route);return}
+ if(modal.open)modal.close()
+ if(cardTrail.leave(()=>kmNavigate(route)))return
+ drawer(false)
+ kmChoose(kmID(route),{locate:true})
+}
+async function kmCopy(id,trigger){
+ const url=new URL(location.href)
+ url.hash=kmRoute(id)
+ try{
+  await navigator.clipboard.writeText(url.href)
+  trigger.textContent=t('已复制','Copied')
+  setTimeout(()=>{if(trigger.isConnected)trigger.textContent=t('复制节点链接','Copy link')},1800)
+ }catch{
+  const field=document.createElement('input')
+  field.readOnly=true;field.value=url.href;field.setAttribute('aria-label',t('节点链接','Link to node'))
+  field.style.cssText='max-width:100%;font-size:14px'
+  trigger.replaceWith(field);field.focus({preventScroll:true});field.select()
+ }
+}
 function mapAction(b){
+ if(b.dataset.kmCopy){kmCopy(b.dataset.kmCopy,b);return true}
  const d=b.dataset
- if(d.kmGo){go(d.kmGo);return true}
+ if(d.node!=null&&b.closest('.kmBoard')){
+  const panel=b.closest('dialog')||document.scrollingElement
+  const y=b.getBoundingClientRect().top
+  kmChoose(d.node===kmPick()?'':d.node)
+  // A previously expanded explanation higher up can collapse on a
+  // cross-chapter selection. Keep the tapped node under the pointer.
+  const delta=b.getBoundingClientRect().top-y
+  if(Math.abs(delta)>.5)panel.scrollTop+=delta
+  return true
+ }
+ if(d.kmGo){kmNavigate(d.kmGo);return true}
+ if(d.kmSearch!=null){kmFind();return true}
  if(d.kmMode!=null){kmSetTable(!!+d.kmMode);return true}
  if(d.kmPart!=null){
   const panel=b.closest('.kmWrap')
@@ -33712,41 +33925,23 @@ function mapAction(b){
   section.querySelector('button')?.focus({preventScroll:true})
   return true
  }
- if(d.kmLocate){
-  const target=read.querySelector('[data-km-edge="'+d.kmLocate+'"]')
-  target?.focus({preventScroll:true})
-  read.querySelector('.kmLocal')?.scrollIntoView({block:'center'})
-  return true
- }
- if(d.kmEdge){kmInspect(d.kmEdge);return true}
+ if(d.kmInfo||d.kmEdge){kmSetInfo(d.kmInfo||d.kmEdge,b);return true}
+ if(d.kmPrevious!=null){kmChoose(kmStored().kmTrail?.at(-1)||'',{previous:true,locate:true});return true}
  if(d.kmBack!=null){if(isStudyMap(kmState().mapFrom)&&history.length>1)history.back();else go('map');return true}
- if(d.kmReset!=null){kmFull();return true}
- if(d.kmSearch!=null){kmFind();return true}
- if(d.kmPractice!=null){
-  const target=$('#km-practice')
-  target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
-  return true
- }
- if(d.route&&isStudyMap(d.route)){
-  const moving=here!==d.route
-  go(d.route)
-  if(moving&&kind==='g')read.querySelector('.kmTop h1')?.focus({preventScroll:true})
-  return true
- }
+ if(d.kmReset!=null){kmClear();return true}
+ if(d.route&&isStudyMap(d.route)){kmNavigate(d.route);return true}
  return false
 }
-function kmFull(){
- const chapter=kmGroup(kmTopic(kmID(here)))
- go('map')
- if(chapter>0){
-  const section=read.querySelector('[data-km-section="'+chapter+'"]')
-  section?.scrollIntoView({block:'start'})
- }
+function kmClear(){
+ const node=(modal.open?modal:read).querySelector('[data-node][aria-pressed=true]')
+ kmChoose('')
+ node?.focus({preventScroll:true})
 }
 function mapEscape(){
- if(kind!=='g'||document.body.classList.contains('drawing')||here==='map')return false
- kmFull();return true
+ if(kind!=='g'||document.body.classList.contains('drawing')||!kmPick())return false
+ kmClear();return true
 }
+
 
 ;
 const t=(z,e)=>lang?e:z,pick=p=>p[lang]
@@ -33845,7 +34040,7 @@ const linkedQ=n=>numbers.filter(q=>book[q].refs.includes(n)||lib.cards.some(c=>c
 const papersFor=(n,qs)=>Object.entries(lib.papers).filter(([k,p])=>p.ref===n||qs.includes(p.near)).map(([k])=>'p'+k)
 const linkedNotes=q=>book[q].refs.map(v=>'n'+v)
 const qLabel=()=>t('关联练习','Related exercises'),nLabel=()=>t('知识点','Topics'),pLabel=()=>t('历年试卷','Past papers'),mLabel=()=>t('方法与演示','Worked methods')
-const crumb=()=>'<div class="crumb"><span>'+pick(tabs[cat])+'</span>'+icon('right')+'<span>'+pick(groupFor(here))+'</span>'+icon('right')+'<b>'+code(here,true)+'</b>'+'<div class="saveTools">'+bookmarks.trigger()+bookmarks.folder()+'</div></div>'
+const crumb=()=>'<div class="crumb"><span>'+pick(tabs[cat])+'</span>'+icon('right')+'<span>'+pick(groupFor(here))+'</span>'+icon('right')+'<b>'+code(mapBase(here),true)+'</b>'+'<div class="saveTools">'+bookmarks.trigger()+bookmarks.folder()+'</div></div>'
 const heading=s=>'<h1>'+s+'</h1>'
 function notePage(){
  if(here==='n1')return corePage()
@@ -34019,6 +34214,7 @@ function render(r=here,opts={}){
  mountFigure();if(kind==='g')mapMount();refreshParts()
  footer();remember();adjust()
  window.scrollTo(0,opts.top||0)
+ if(kind==='g')kmPosition(opts)
 }
 function drawer(open=!document.body.classList.contains('drawing')){
  document.body.classList.toggle('drawing',open);$('#shade').hidden=!open;$('#menu').setAttribute('aria-expanded',String(open))
